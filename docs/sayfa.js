@@ -19,9 +19,9 @@
     notYaz(); ciz(ettim.checked);
   }
   function notYaz() {
-    not.textContent = ettim.checked ? y("Teşekkürler, bağlantılar aşağıda açıldı.", "Thank you, the links are open below.")
-      : ettim.disabled ? y("İndirme bağlantıları takipten sonra açılır.", "The download links open after you follow.")
-      : y("Takip ettikten sonra bu sayfaya dönüp kutuyu işaretleyin.", "After you follow, come back to this page and tick the box.");
+    not.textContent = ettim.checked ? y("Teşekkürler, indirme düğmeleri açıldı.", "Thank you, the download buttons are open.")
+      : ettim.disabled ? y("İndirme düğmeleri takipten sonra açılır.", "The download buttons open after you follow.")
+      : y("Takip ettikten sonra kutuyu işaretleyin.", "After you follow, tick the box.");
   }
 
   function ikon(ad) {
@@ -62,7 +62,9 @@
       } else {
         sag.appendChild(bag(d.adres, y(ad + " indir", "Download " + ad), [ikon("indir"), yazi("span", y("İndir", "Download"))], "tek"));
       }
-      li.append(ikon(d.ikon), orta, sag);
+      var kutu = document.createElement("span");
+      kutu.className = "kutu"; kutu.appendChild(ikon(d.ikon));
+      li.append(kutu, orta, sag);
       liste.appendChild(li);
     });
   }
@@ -76,6 +78,12 @@
     document.getElementById("konu").hidden = !(ettim.checked && /^https:\/\//.test(KONU));
     notYaz();
   });
+  var film = document.getElementById("film"), video = film.querySelector("video");
+  document.getElementById("izle").addEventListener("click", function () { film.showModal(); video.play().catch(function () {}); });
+  document.getElementById("kapat").addEventListener("click", function () { film.close(); });
+  film.addEventListener("click", function (e) { if (e.target === film) film.close(); });
+  film.addEventListener("close", function () { video.pause(); });
+
   ettim.checked = false;
   dugme.addEventListener("click", function () { ing = !ing; dilYaz(); });
   ing = !/^(tr|az)/i.test(navigator.language || "tr");
