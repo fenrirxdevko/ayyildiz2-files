@@ -14,6 +14,8 @@
     document.querySelector("video").setAttribute("aria-label", y("AYYILDIZ2 tanıtım videosu", "AYYILDIZ2 trailer"));
     dugme.textContent = y("English", "Türkçe"); dugme.lang = y("en", "tr");
     document.querySelectorAll("[data-en]").forEach(function (e) { e.textContent = y(e.dataset.tr, e.dataset.en); });
+    document.getElementById("baglar").setAttribute("aria-label", y("Bağlantılar", "Links"));
+    document.getElementById("rehber").href = y(REHBER.tr, REHBER.en);
     notYaz(); ciz(ettim.checked);
   }
   function notYaz() {
@@ -22,23 +24,45 @@
       : y("Takip ettikten sonra bu sayfaya dönüp kutuyu işaretleyin.", "After you follow, come back to this page and tick the box.");
   }
 
+  function ikon(ad) {
+    var ns = "http://www.w3.org/2000/svg", s = document.createElementNS(ns, "svg"), u = document.createElementNS(ns, "use");
+    s.setAttribute("aria-hidden", "true"); u.setAttribute("href", "#i-" + ad);
+    s.appendChild(u);
+    return s;
+  }
+  function bag(adres, etiket, icerik, sinif) {
+    var a = document.createElement("a");
+    a.href = adres; a.rel = "noopener noreferrer"; a.className = sinif;
+    a.setAttribute("aria-label", etiket);
+    icerik.forEach(function (x) { a.append(x); });
+    return a;
+  }
+  function yazi(tur, metin) { var e = document.createElement(tur); e.textContent = metin; return e; }
+
   function ciz(acik) {
     liste.textContent = "";
     DOSYALAR.forEach(function (d) {
-      var li = document.createElement("li"), yazi = document.createElement("div");
-      var ad = document.createElement("strong"), alt = document.createElement("small"), sag;
-      ad.textContent = y(d.ad, d.adEn || d.ad);
-      alt.textContent = y(d.aciklama, d.en) + (d.boyut ? " (" + d.boyut + ")" : "");
-      yazi.append(ad, alt);
-      if (acik && /^https:\/\//.test(d.adres)) {
-        sag = document.createElement("a");
-        sag.href = d.adres; sag.rel = "noopener noreferrer"; sag.textContent = y("İndir", "Download");
-        sag.setAttribute("aria-label", y(d.ad + " indir", "Download " + (d.adEn || d.ad)));
+      var li = document.createElement("li"), orta = document.createElement("div"), sag = document.createElement("div");
+      var ad = y(d.ad, d.adEn || d.ad), baslik = yazi("strong", ad);
+      var parcalar = d.parcalar || [{ adres: d.adres, boyut: d.boyut }];
+      baslik.appendChild(yazi("span", d.boyut));
+      orta.append(baslik, yazi("small", y(d.aciklama, d.en)));
+      sag.className = "indir";
+      if (!acik || !parcalar.every(function (p) { return /^https:\/\//.test(p.adres); })) {
+        var em = yazi("em", acik ? y("yakında", "soon") : y("kilitli", "locked"));
+        if (!acik) em.prepend(ikon("kilit"));
+        sag.appendChild(em);
+      } else if (d.parcalar) {
+        parcalar.forEach(function (p, i) {
+          var ek = ad + " " + (i + 1) + "/" + parcalar.length;
+          var a = bag(p.adres, y(ek + " indir, ", "Download " + ek + ", ") + p.boyut, [String(i + 1)], "parca");
+          a.title = ek + " (" + p.boyut + ")";
+          sag.appendChild(a);
+        });
       } else {
-        sag = document.createElement("em");
-        sag.textContent = acik ? y("yakında", "soon") : y("kilitli", "locked");
+        sag.appendChild(bag(d.adres, y(ad + " indir", "Download " + ad), [ikon("indir"), yazi("span", y("İndir", "Download"))], "tek"));
       }
-      li.append(yazi, sag);
+      li.append(ikon(d.ikon), orta, sag);
       liste.appendChild(li);
     });
   }
