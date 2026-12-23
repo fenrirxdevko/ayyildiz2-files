@@ -1,0 +1,88 @@
+﻿AYYILDIZ2 FILES
+Yapımcı: FenrirX (AYYILDIZ2 Kurucusu)
+
+
+NE LAZIM?
+  - VirtualBox (sunucu için)
+  - Visual Studio 2022, kurarken "C++ ile masaüstü geliştirme" seçili olsun
+  - WinSCP (sunucudan dosya almak için)
+  Files, Pack1, Pack2, Pack3 ve Pack4 arşivlerinin hepsini AYNI klasöre
+  çıkarın.
+
+
+1) SUNUCU
+  - .ova dosyasına çift tıklayın, içe aktarın.
+  - Açmadan önce Ayarlar > Ağ bölümünde "Köprü Bağdaştırıcısı" seçili olsun,
+    altındaki Ad kutusunda internete bağlandığınız kartı seçin. Sonra açın.
+  - İlk açılışta kendi kendine kurulur. "KURULUM TAMAM" yazana kadar kapatmayın.
+  - Kullanıcı root, şifre boş. Şu komut hem şifre koydurur hem WinSCP'yi açar,
+    sunucunun IP'sini de yazar:
+         sh /root/kur/winscp_ac.sh
+  - Sunucuyu açın (1 = kanal sayısı, en fazla 4):
+         cd /usr/home/main
+         ./start.sh 1
+
+2) OYUN (PC)
+  - WinSCP ile bağlanın (SFTP, port 22, root).
+  - /root/kur/istemci_anahtarlari klasörünü bu dosyanın yanına indirin.
+  - istemci_kur.cmd dosyasına çift tıklayın, sunucunun IP'sini yazın.
+    Gerisini o yapar. "BİTTİ" yazınca oyun 5_Istemci_Pack\istemci içinde hazır.
+
+3) HESAP VE GM
+         sh /root/kur/hesap_ekle.sh hesapadi
+         sh /root/kur/hesap_ekle.sh hesapadi GmKarakterAdi
+  GM verince sunucuyu bir kez kapatıp açın. Oyunda /gmkod yazıp kodunuzu girin.
+
+4) SİTE VE PANEL (isteyen kurar)
+  - Hazır makinede dosyalar /root/web içinde durur. Kendi FreeBSD'nizdeyse
+    Web arşivinden çıkan her şeyi WinSCP ile /root/web içine atın. Sonra:
+         sh /root/web/site_kur.sh
+  - Panel e-postanızı ve şifrenizi sorar. Bitince adresleri ekrana yazar.
+
+5) OTOPACK (oyuncuya otomatik güncelleme, isteyen kurar)
+  - 6_Otopack\otopack.cmd dosyasına çift tıklayın, sitenizin adresini yazın.
+  - yayin klasörünün içindekileri WinSCP ile sunucuda
+    /usr/local/www/ay2/site/oyun içine atın.
+  - Oyunculara 5_Istemci_Pack\istemci klasörünü verin, AYYILDIZ2.exe ile girsinler.
+  - Bir şey değiştirince otopack.cmd'yi yeniden çalıştırıp yayin'i tekrar atın.
+    Sürüm numarası kendiliğinden artar.
+  - Hangi dosyaların gideceği 6_Otopack\dosyalar.txt içinde yazar.
+
+
+KENDİ FREEBSD'NİZE KURMAK İSTERSENİZ
+  FreeBSD 14 amd64, kurulumda lib32 seçili olsun. Dosyaları /root/kur içine
+  atıp şunu yazın:
+         sh /root/kur/kur.sh
+
+SIK SORULANLAR
+  Hazır hesap var mı?          Yok, 3. adımda kendiniz açarsınız.
+  Oyun bağlanmıyor?            Sunucu açık mı bakın, IP'yi kontrol edin.
+                               Köprü ağı ve doğru kart seçili mi bakın.
+                               IP 10.0.2.15 ise köprü seçili değildir.
+  Yanlış IP yazdım?            istemci_kur.cmd'yi tekrar çalıştırın.
+  Pack'te bir şey değiştirdim? istemci_kur.cmd'yi tekrar çalıştırın.
+  Quest değiştirdim?           Sunucuda ./quest_derle.sh, oyunda /reload q
+  Android?                     Kaynağı 4_Istemci_Kaynak\m2android içinde.
+  iOS?                         Kaynağı derleniyor ama iPhone'da denenmedi. İmza sizden.
+
+ÖNEMLİ
+  - Anahtarlar sizin bilgisayarınızda üretilir. istemci_anahtarlari ve keys
+    klasörlerini kimseye vermeyin, yedeğini alın.
+  - Güvenlik duvarını kapatmayın, 3306 ve 40000 portlarını dışarı açmayın.
+  - ayyildiz2.com, example.com ve DAVETKODU yazan yerlere kendi adresinizi yazın.
+
+
+SON SÖZ
+  Bu oyun sadece görselden ibaret. Kimse bunu para için satmaya kalkmasın.
+  Hobi olarak yapın, insanları gerçekten mutlu etmek için çabalayın.
+
+  Hayatta her şey para değil. Önce sağlık, sonra birbirimize yardım etmek.
+  Bir işi iyi yapmanın, kaliteli hizmet vermenin değeri parayla ölçülmüyor.
+  Ben de çok zengin değilim. Bunları yaparken hiçbiri kolay olmadı ama
+  paylaşırken de hiçbir şey kaybetmedim.
+
+  İşinize yararsa bir teşekkür olarak Instagram'dan takip edin, borç biliriz:
+  instagram.com/ayyildiz2tr
+
+  FenrirX
+  AYYILDIZ2 Kurucusu

@@ -1,0 +1,48 @@
+@font-face { font-family: Cinzel; src: url(cinzel.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); background: #15110d; color: #e9dfcc; font: 17px/1.55 "Segoe UI", Roboto, Arial, sans-serif; }
+main { grid-column: 2; grid-row: 1; }
+.soz { grid-column: 1; grid-row: 1; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: safe center; align-items: center; gap: 32px; padding: 32px 48px; background: #2a0508; overflow: auto; }
+.soz video { flex: none; display: block; width: 100%; max-width: 640px; height: auto; aspect-ratio: 16 / 9; border-radius: 4px; background: #000; }
+blockquote { width: 100%; max-width: 640px; }
+blockquote p { color: #ecd9c6; }
+blockquote p + p { margin-top: 14px; }
+blockquote p:first-child { font: 600 22px/1.4 Cinzel, Georgia, serif; color: #f3dfae; margin-bottom: 20px; }
+blockquote footer { margin-top: 22px; color: #d3b9a4; }
+blockquote footer .tel { display: block; margin-top: 14px; }
+blockquote footer .tel span { display: block; }
+blockquote footer .tel a { color: #ffe2a8; white-space: nowrap; font-variant-numeric: tabular-nums; }
+blockquote footer .tel a:focus-visible { outline: 2px solid #ffe2a8; outline-offset: 3px; }
+blockquote strong { display: block; font: 700 25px/1.3 Cinzel, Georgia, serif; color: #f3dfae; }
+main { padding: 48px 56px 40px; }
+.dil { float: right; min-height: 44px; padding: 8px 14px; border: 1px solid #4d4032; border-radius: 4px; background: none; color: #e9dfcc; font: inherit; font-size: 15px; cursor: pointer; }
+.dil:hover { border-color: #b98f45; }
+.logo { display: block; width: 240px; height: auto; margin-bottom: 36px; }
+h1 { font: 700 38px/1.15 Cinzel, Georgia, serif; color: #f3dfae; }
+h2 { font-size: 19px; font-weight: 600; margin-bottom: 14px; color: #f6eddb; }
+.giris { margin-top: 14px; max-width: 46ch; color: #cfc3ad; }
+section { margin-top: 38px; }
+a { color: inherit; }
+.dugme { display: inline-block; padding: 14px 22px; background: #a3201c; color: #fff; text-decoration: none; font-weight: 600; border-radius: 4px; }
+.dugme:hover { background: #bd2925; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #f3c969; outline-offset: 3px; }
+.onay { display: flex; align-items: center; gap: 10px; width: max-content; min-height: 44px; margin-top: 14px; cursor: pointer; }
+.onay input { width: 21px; height: 21px; accent-color: #a3201c; }
+.onay:has(:disabled) { color: #9b907d; cursor: default; }
+.not { color: #b3a78f; font-size: 15px; }
+ul { list-style: none; padding: 0; border-top: 1px solid #3a3026; }
+li { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 15px 0; border-bottom: 1px solid #3a3026; }
+li strong { display: block; font-weight: 600; }
+li small { color: #b3a78f; font-size: 14.5px; }
+li a, .ince { flex: none; display: inline-block; padding: 9px 18px; border: 1px solid #b98f45; border-radius: 4px; color: #f3dfae; text-decoration: none; font-weight: 600; }
+li a:hover, .ince:hover { background: #b98f45; color: #15110d; }
+li em { flex: none; font-style: normal; color: #9b907d; }
+#konu .not { max-width: 48ch; margin-bottom: 14px; }
+@media (max-width: 960px) {
+  body { display: block; }
+  .soz { position: static; height: auto; padding: 44px 20px; }
+  blockquote p:first-child { font-size: 22px; }
+  main { padding: 28px 20px 36px; max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 31px; }
+  .dugme { display: block; text-align: center; }
+}
