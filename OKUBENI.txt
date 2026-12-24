@@ -31,7 +31,9 @@ NE LAZIM?
 3) HESAP VE GM
          sh /root/kur/hesap_ekle.sh hesapadi
          sh /root/kur/hesap_ekle.sh hesapadi GmKarakterAdi
-  GM verince sunucuyu bir kez kapatıp açın. Oyunda /gmkod yazıp kodunuzu girin.
+  GM verince sunucuyu bir kez kapatıp açın. Oyunda /gmkod KODUNUZ
+  yazınca GM komutları açılır. F12 GM panelini açar, aynı kodu ister. İlk GM
+  kurucudur, sonraki GM'lere izni F12 > Yetkiler bölümünden o verir.
 
 4) SİTE VE PANEL (isteyen kurar)
   - Hazır makinede dosyalar /root/web içinde durur. Kendi FreeBSD'nizdeyse

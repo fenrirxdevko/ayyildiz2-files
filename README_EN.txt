@@ -32,8 +32,10 @@ WHAT YOU NEED
 3) ACCOUNT AND GM
          sh /root/kur/hesap_ekle.sh accountname
          sh /root/kur/hesap_ekle.sh accountname GmCharacterName
-  After adding a GM, stop and start the server once. In the game type /gmkod
-  and enter your code.
+  After adding a GM, stop and start the server once. In the game type
+  /gmkod YOURCODE to unlock the GM commands. F12 opens the GM panel and asks for
+  the same code. The first GM is the founder and gives the other GMs their
+  rights in F12 > Yetkiler.
 
 4) WEBSITE AND ADMIN PANEL (optional)
   - On the ready machine the files are in /root/web. On your own FreeBSD, copy
